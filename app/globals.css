@@ -1,0 +1,415 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ---------------------------------------------------------------
+   Azura Clinic — design tokens
+
+   The palette is lifted straight from the live brand: the mark is a
+   single azure chevron (#0733a4) and the marketing slides run a
+   deep-to-bright azure gradient. Extended in both directions —
+   an abyss end dark enough for the cinematic sections to sit on,
+   and a porcelain end that reads clinical rather than plain white.
+
+   Clinic sites live or die on trust, so the neutrals stay cool and
+   the one warm accent (aurum) is rationed to award/credential marks.
+----------------------------------------------------------------*/
+@theme {
+  --color-abyss: #030b21;
+  --color-ink: #0a1225;
+  --color-ink-soft: #131e39;
+
+  --color-azure-900: #041d5c;
+  --color-azure-800: #052b83;
+  --color-azure-700: #0733a4;
+  --color-azure-600: #114cd8;
+  --color-azure-500: #1a7af1;
+  --color-azure-400: #4f9bff;
+  --color-azure-300: #8dbcff;
+  --color-azure-200: #bcd6ff;
+  --color-azure-100: #dfe9ff;
+  --color-azure-50: #f3f6fd;
+
+  --color-porcelain: #fbfcfe;
+  --color-mist: #eef3fb;
+  --color-slate-cool: #5b6b87;
+  --color-aurum: #c9a961;
+
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-instrument), ui-serif, Georgia, serif;
+
+  /* Curves come from the animate skill's table — never hand-rolled. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Lenis owns the scroll; native smoothing would tear against it. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  html,
+  body {
+    /* `clip`, not `hidden`: hidden turns the root into a scroll
+       container and breaks the sticky cards in Visit. Vertical stays
+       scrollable, so Lenis is unaffected. */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-porcelain);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Apple's typography rule: tracking is size-specific. Display sizes
+     get negative tracking, body sits near zero. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  em {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    /* Optical match: the serif reads ~6% larger than the sans at an
+       identical font-size, which is enough to unbalance a headline. */
+    font-size: 0.94em;
+    letter-spacing: -0.01em;
+    color: var(--color-azure-600);
+  }
+
+  ::selection {
+    background: var(--color-azure-500);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azure-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* ---- Type ramp ------------------------------------------------ */
+
+  .h-hero {
+    font-size: clamp(2.6rem, 6.6vw, 6.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+  }
+
+  .h-display {
+    font-size: clamp(2.4rem, 6.4vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .h-section {
+    font-size: clamp(2rem, 4.6vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .h-card {
+    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  /* Small text gets *positive* tracking — the other half of the rule. */
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-azure-600);
+  }
+
+  .lede {
+    font-size: clamp(1.0rem, 1.25vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--color-slate-cool);
+    letter-spacing: -0.005em;
+  }
+
+  /* Echoes the wide-tracked AZURA wordmark. */
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .wrap-narrow {
+    width: 100%;
+    max-width: 900px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  /* ---- Buttons -------------------------------------------------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.925rem;
+    line-height: 1;
+    padding: 1.05rem 1.9rem;
+    white-space: nowrap;
+    transition:
+      transform 0.16s var(--ease-out),
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out);
+  }
+
+  /* Feedback on pointer-down, per the Apple response rule. */
+  .btn:active {
+    transform: scale(0.975);
+  }
+
+  .btn-primary {
+    background: var(--color-azure-700);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(7 51 164 / 0.28), 0 12px 30px -12px rgb(7 51 164 / 0.55);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-azure-600);
+    box-shadow: 0 1px 2px rgb(7 51 164 / 0.3), 0 18px 40px -14px rgb(7 51 164 / 0.7);
+  }
+
+  .btn-light {
+    background: #fff;
+    color: var(--color-azure-800);
+    box-shadow: 0 12px 34px -16px rgb(3 11 33 / 0.5);
+  }
+
+  .btn-light:hover {
+    background: var(--color-azure-50);
+  }
+
+  .btn-ghost {
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    color: currentColor;
+  }
+
+  .btn-ghost:hover {
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
+
+  .btn-sm {
+    padding: 0.72rem 1.3rem;
+    font-size: 0.83rem;
+  }
+
+  .btn-lg {
+    padding: 1.2rem 2.3rem;
+    font-size: 1rem;
+  }
+
+  /* ---- Surfaces ------------------------------------------------- */
+
+  /* Translucent chrome: content scrolls under, bright top edge reads
+     as light catching the material (Apple materials §12). */
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 0.6);
+  }
+
+  /* Weighted heavily enough to stay legible where it overlaps the
+     clinicians' white coats — a translucent panel that only works over
+     dark ground isn't a material, it's a coincidence. */
+  .glass-dark {
+    background: rgb(4 29 92 / 0.62);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.16);
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-mist);
+    border-radius: 1.35rem;
+    box-shadow: 0 1px 2px rgb(10 18 37 / 0.04), 0 18px 40px -28px rgb(10 18 37 / 0.35);
+  }
+
+  /* The brand's signature bracket — a rounded frame open on one side,
+     taken from the clinic's own slide template. */
+  .bracket {
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    border-right-color: transparent;
+    border-radius: 1.75rem 0 0 1.75rem;
+  }
+
+  /* ---- Decorative ----------------------------------------------- */
+
+  .aura {
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgb(26 122 241 / 0.55) 0%,
+      rgb(7 51 164 / 0.32) 38%,
+      transparent 70%
+    );
+    filter: blur(40px);
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Above the section's ground, below its content. Without the
+       z-index the noise lands on top of body copy and speckles it. */
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, currentColor 22%, transparent) 18%,
+      color-mix(in srgb, currentColor 22%, transparent) 82%,
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  /* GSAP-driven elements start hidden so there's no flash of
+     un-animated content before the timeline attaches. */
+  .gs-hide {
+    visibility: hidden;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  /* Shared 3D context. Children opt in with .layer-3d. */
+  .scene-3d {
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+  }
+
+  .layer-3d {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px color-mix(in srgb, currentColor 30%, transparent);
+    color: transparent;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  /* The clinicians' cut-out is cropped tight: the lab coats run to the
+     bottom and both side edges, so on a dark ground the frame shows up
+     as three hard cut lines. Fading all three edges lets the figures
+     dissolve into the scene instead of ending at a boundary. */
+  .mask-figure {
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 46%, rgb(0 0 0 / 0.72) 74%, transparent 99%),
+      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, #000 46%, rgb(0 0 0 / 0.72) 74%, transparent 99%),
+      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* Reduced motion means gentler, not zero — opacity and colour stay,
+   transform-based movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .gs-hide {
+    visibility: visible !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .glass-dark {
+    background: var(--color-azure-900);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
