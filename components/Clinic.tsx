@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
+import { asset } from "@/lib/asset";
 import { clinic } from "@/lib/content";
 import { gsap, prefersReducedMotion, revealOnScroll, splitLinesIn } from "@/lib/motion";
 
@@ -76,7 +77,7 @@ export default function Clinic() {
         <div data-bg className="absolute inset-x-0 -top-[8%] h-[116%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/assets/clinic-2.jpg"
+            src={asset("/assets/clinic-2.jpg")}
             alt=""
             aria-hidden="true"
             loading="lazy"
@@ -156,7 +157,7 @@ export default function Clinic() {
             <div className="overflow-hidden rounded-[1.5rem] border border-white/12 shadow-[0_50px_100px_-45px_rgba(3,11,33,0.95)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/clinic-1.jpg"
+                src={asset("/assets/clinic-1.jpg")}
                 alt="Azura Clinic's villa in Sarooj, Muscat, at sunset"
                 loading="lazy"
                 decoding="async"

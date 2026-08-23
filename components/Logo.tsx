@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 /**
  * The clinic's actual wordmark, not a redraw.
  *
@@ -19,7 +21,7 @@ export default function Logo({
   height?: number;
   style?: React.CSSProperties;
 }) {
-  const src = variant === "white" ? "/assets/logo-white.png" : "/assets/logo-azure.png";
+  const src = asset(variant === "white" ? "/assets/logo-white.png" : "/assets/logo-azure.png");
 
   return (
     /* eslint-disable-next-line @next/next/no-img-element */

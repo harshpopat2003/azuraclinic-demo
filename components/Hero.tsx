@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
+import { asset } from "@/lib/asset";
 import { clinic, google } from "@/lib/content";
 import { gsap, pointerScene, prefersReducedMotion, splitWordsIn } from "@/lib/motion";
 
@@ -255,7 +256,7 @@ export default function Hero() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 data-hero-figures
-                src="/assets/doctors-group.png"
+                src={asset("/assets/doctors-group.png")}
                 alt="Dr. Mona Negm, Dr. Mehri Maghsoodi and Dr. Zahra Ghodsi, specialist dermatologists at Azura Clinic"
                 className="mask-figure h-auto w-[92%] max-w-[32rem] opacity-0"
                 width={669}

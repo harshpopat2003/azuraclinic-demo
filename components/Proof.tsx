@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
+import { asset } from "@/lib/asset";
 import { google, stats, testimonials } from "@/lib/content";
 import { gsap, maskWipe, revealOnScroll, scrubCount, splitLinesIn } from "@/lib/motion";
 
@@ -89,7 +90,7 @@ export default function Proof() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/award-cx-2026.png"
+                src={asset("/assets/award-cx-2026.png")}
                 alt="Azura Clinic receiving the 2026 Oman CX Award for Best Brand in Customer Experience, Beauty & Wellness"
                 loading="lazy"
                 decoding="async"
