@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Instrument_Serif, Outfit } from "next/font/google";
 import { clinic } from "@/lib/content";
 import "./globals.css";
+import DemoNotice from "@/components/DemoNotice";
 
 /* Outfit is the closest web face to the geometric, wide-tracked AZURA
    wordmark. Inter carries body copy. Instrument Serif appears only as
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
+        <DemoNotice brand="Azura Clinic" />
         {children}
       </body>
     </html>
